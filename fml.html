@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To Your Spider-Man — Love Letter for Emirein</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bangers&family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet"
+    />
+    <style>
+        :root {
+            --bw-void: #070709;
+            --bw-paper: #f7f7f9;
+            --bw-ink: #0c0c10;
+            --spidey-red: #dc2626;
+            --spidey-blue: #1d4ed8;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bw-void);
+            color: var(--bw-paper);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .font-comic {
+            font-family: 'Bangers', cursive;
+            letter-spacing: 0.06em;
+        }
+
+        .font-display {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .font-letter {
+            font-family: 'Caveat', cursive;
+        }
+
+        /* Monochrome Halftone Comic Background */
+        .halftone-bg {
+            background-color: #070709;
+            background-image:
+                radial-gradient(rgba(255, 255, 255, 0.14) 1.15px, transparent 1.15px),
+                radial-gradient(circle at 50% 18%, rgba(255, 255, 255, 0.08), transparent 62%);
+            background-size: 16px 16px, 100% 100%;
+        }
+
+        .comic-shadow {
+            box-shadow: 7px 7px 0px #000000;
+        }
+
+        .comic-shadow-white {
+            box-shadow: 6px 6px 0px rgba(255, 255, 255, 0.22);
+        }
+
+        /* Interactive Web Overlay */
+        #web-canvas-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 35;
+            overflow: hidden;
+        }
+
+        .web-beam {
+            position: absolute;
+            height: 3px;
+            transform-origin: 0 50%;
+            background: linear-gradient(90deg, rgba(255, 255, 255, 0.98), rgba(255, 255, 255, 0.35));
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
+            animation: webShootAnim 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes webShootAnim {
+            0% {
+                opacity: 1;
+                filter: drop-shadow(0 0 6px #fff);
+            }
+            75% {
+                opacity: 0.9;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        .thwip-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 40;
+            font-family: 'Bangers', cursive;
+            font-size: 1.5rem;
+            letter-spacing: 0.08em;
+            color: #ffffff;
+            background: #09090b;
+            border: 2px solid #ffffff;
+            padding: 2px 10px;
+            border-radius: 999px;
+            box-shadow: 3px 3px 0px #000000;
+            animation: thwipPop 0.85s ease-out forwards;
+        }
+
+        @keyframes thwipPop {
+            0% {
+                transform: translate(-50%, -50%) scale(0.45) rotate(-8deg);
+                opacity: 0;
+            }
+            25% {
+                transform: translate(-50%, -65%) scale(1.12) rotate(4deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -115%) scale(0.95) rotate(-3deg);
+                opacity: 0;
+            }
+        }
+
+        /* Spider-Gwen Swing & Letter Reveal Animations */
+        @keyframes gwenSwingIn {
+            0% {
+                transform: translate(-120px, -140px) rotate(-26deg) scale(0.85);
+                opacity: 0;
+            }
+            45% {
+                transform: translate(12px, 8px) rotate(10deg) scale(1.04);
+                opacity: 1;
+            }
+            75% {
+                transform: translate(-4px, -2px) rotate(-4deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(0px, 0px) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes letterUnfold {
+            0% {
+                transform: scale(0.88) translateY(24px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes spideyPeek {
+            0% {
+                transform: translateY(36px) scale(0.92);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0px) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .animate-gwen-swing {
+            animation: gwenSwingIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-letter-open {
+            animation: letterUnfold 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-spidey-peek {
+            animation: spideyPeek 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+        }
+
+        /* 3D Flip Cards */
+        .flip-card {
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            min-height: 156px;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.is-flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Sling-Ring Portal & Hero Animations */
+        @keyframes spinPortal {
+            0% {
+                transform: rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes pulsePortalGlow {
+            0%, 100% {
+                transform: scale(0.96);
+                opacity: 0.75;
+            }
+            50% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+        }
+
+        @keyframes heroEnter {
+            0% {
+                transform: scale(0.76) translateY(14px);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .animate-portal-spin {
+            transform-origin: center;
+            animation: spinPortal 7s linear infinite;
+        }
+
+        .animate-portal-glow {
+            animation: pulsePortalGlow 2.4s ease-in-out infinite;
+        }
+
+        .animate-hero-enter {
+            animation: heroEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Thanos Gauntlet Snap Animations */
+        @keyframes gauntletSnapPulse {
+            0% {
+                transform: scale(0.9) rotate(-5deg);
+                filter: brightness(0.95);
+            }
+            40% {
+                transform: scale(1.12) rotate(6deg);
+                filter: brightness(1.45);
+            }
+            70% {
+                transform: scale(0.97) rotate(-2deg);
+                filter: brightness(1.2);
+            }
+            100% {
+                transform: scale(1.03) rotate(0deg);
+                filter: brightness(1.12);
+            }
+        }
+
+        @keyframes snapWaveExpand {
+            0% {
+                transform: scale(0.35);
+                opacity: 0.95;
+            }
+            100% {
+                transform: scale(2.2);
+                opacity: 0;
+            }
+        }
+
+        .animate-gauntlet-snap {
+            animation: gauntletSnapPulse 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .animate-snap-wave {
+            animation: snapWaveExpand 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Toast Notification */
+        #toast-banner {
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body class="halftone-bg selection:bg-white selection:text-black">
+    <!-- Interactive Web Beams & THWIP Popups -->
+    <div id="web-canvas-layer" aria-hidden="true"></div>
+
+    <!-- Top Action Bar -->
+    <header class="relative z-20 max-w-4xl mx-auto px-4 pt-5 pb-2 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 bg-zinc-950/90 border-2 border-white/80 px-3.5 py-2 rounded-full comic-shadow-white">
+            <!-- Monochrome Spider Emblem -->
+            <svg class="w-6 h-6 text-white shrink-0" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+                <ellipse cx="32" cy="35" rx="7" ry="10" fill="currentColor" />
+                <circle cx="32" cy="22" r="5" fill="currentColor" />
+                <path d="M26 27 L12 16 L8 24" />
+                <path d="M25 33 L9 30 L5 39" />
+                <path d="M26 39 L11 45 L9 54" />
+                <path d="M28 44 L18 56 L22 61" />
+                <path d="M38 27 L52 16 L56 24" />
+                <path d="M39 33 L55 30 L59 39" />
+                <path d="M38 39 L53 45 L55 54" />
+                <path d="M36 44 L46 56 L42 61" />
+            </svg>
+            <span class="font-comic text-lg sm:text-xl tracking-wider text-white">EARTH-BW // FOR EMIREIN</span>
+        </div>
+
+        <nav class="flex flex-wrap items-center gap-2">
+            <button id="header-portal-btn" type="button"
+                class="px-3.5 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white border-2 border-amber-300/80 font-display font-bold text-xs sm:text-sm transition transform active:scale-95 shadow-[0_0_14px_rgba(251,191,36,0.25)]">
+                🌀 Dr. Strange Portal
+            </button>
+            <button id="replay-web-open-btn" type="button"
+                class="px-3.5 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 text-white border-2 border-white/70 font-display font-bold text-xs sm:text-sm transition transform active:scale-95">
+                🕸️ Replay Web-Open
+            </button>
+            <button id="open-customize-btn" type="button"
+                class="px-3.5 py-2 rounded-full bg-white hover:bg-zinc-200 text-black border-2 border-black font-display font-bold text-xs sm:text-sm transition transform active:scale-95">
+                ✏️ Customize Letter
+            </button>
+        </nav>
+    </header>
+
+    <!-- Main Experience Container -->
+    <main class="relative z-20 max-w-3xl mx-auto px-4 pt-4 pb-16">
+
+        <!-- ================================================================= -->
+        <!-- STATE 1: SEALED MONOCHROME COVER ("TO YOUR SPIDER-MAN")           -->
+        <!-- ================================================================= -->
+        <section id="sealed-cover-view" class="mt-4 sm:mt-8">
+            <div id="cover-trigger-card" role="button" tabindex="0" aria-label="Open love letter to your Spider-Man"
+                class="group relative mx-auto max-w-xl rounded-3xl bg-zinc-950 border-[3px] border-white p-6 sm:p-10 text-center comic-shadow-white cursor-pointer transition duration-300 hover:-translate-y-1">
+                <!-- Decorative Corner Webbing SVG -->
+                <svg class="pointer-events-none absolute top-0 left-0 w-24 h-24 text-white/25" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.4">
+                    <path d="M0 0 L100 0 M0 0 L85 50 M0 0 L50 85 M0 0 L0 100" />
+                    <path d="M24 0 Q20 20 0 24" />
+                    <path d="M52 0 Q44 44 0 52" />
+                    <path d="M80 0 Q68 68 0 80" />
+                </svg>
+
+                <p class="font-display uppercase tracking-[0.26em] text-xs text-zinc-400 mb-2">
+                    Monochrome Dimension Dispatch
+                </p>
+                <h1 class="font-comic text-4xl sm:text-6xl text-white tracking-wider drop-shadow-[3px_3px_0_#000]">
+                    TO YOUR SPIDER-MAN
+                </h1>
+                <p class="mt-2 font-letter text-2xl sm:text-3xl text-zinc-200">
+                    A special letter for <span id="cover-recipient-name" class="underline decoration-white/70 font-bold">Emirein</span>
+                </p>
+
+                <!-- Center Monochrome Spider Wax/Web Seal -->
+                <div class="my-7 flex flex-col items-center justify-center">
+                    <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-white text-black border-4 border-zinc-400 flex items-center justify-center shadow-[0_0_28px_rgba(255,255,255,0.35)] group-hover:scale-105 transition-transform duration-300">
+                        <svg class="w-14 h-14 sm:w-16 sm:h-16" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+                            <ellipse cx="32" cy="35" rx="7.5" ry="10.5" fill="currentColor" />
+                            <circle cx="32" cy="21.5" r="5.2" fill="currentColor" />
+                            <path d="M26 27 L11 15 L7 24" />
+                            <path d="M25 33 L8 30 L4 39" />
+                            <path d="M26 39 L10 46 L8 55" />
+                            <path d="M28 44 L17 57 L21 62" />
+                            <path d="M38 27 L53 15 L57 24" />
+                            <path d="M39 33 L56 30 L60 39" />
+                            <path d="M38 39 L54 46 L56 55" />
+                            <path d="M36 44 L47 57 L43 62" />
+                        </svg>
+                    </div>
+                    <button id="open-letter-trigger-btn" type="button"
+                        class="mt-6 px-7 py-3 rounded-full bg-white text-black hover:bg-zinc-200 font-comic text-2xl tracking-wider border-2 border-black comic-shadow transition transform active:scale-95">
+                        🕸️ CALL SPIDER-GWEN TO OPEN (THWIP!)
+                    </button>
+                </div>
+
+                <p class="text-xs text-zinc-400 font-display">
+                    Tip: Click anywhere on the night sky to shoot webs!
+                </p>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STATE 2: SPIDER-GWEN WEB-OPENING ANIMATION BANNER                 -->
+        <!-- ================================================================= -->
+        <section id="gwen-opening-stage" class="hidden my-6 rounded-3xl bg-zinc-950 border-[3px] border-white p-5 sm:p-7 comic-shadow-white">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="animate-gwen-swing flex items-center gap-4">
+                    <!-- Monochrome Spider-Gwen (Ghost-Spider) SVG -->
+                    <svg class="w-24 h-24 sm:w-28 sm:h-28 shrink-0" viewBox="0 0 120 120" fill="none">
+                        <!-- Web line from top -->
+                        <line x1="60" y1="0" x2="60" y2="24" stroke="#ffffff" stroke-width="2.5" stroke-dasharray="3 2" />
+                        <!-- Gwen Hood & Mask (Monochrome White/Black/Gray) -->
+                        <path d="M30 56 C30 28, 90 28, 90 56 C90 80, 76 94, 60 94 C44 94, 30 80, 30 56 Z" fill="#ffffff" stroke="#09090b" stroke-width="3.5" />
+                        <!-- Hood Inner Shadow Trim -->
+                        <path d="M36 48 C44 35, 76 35, 84 48" stroke="#18181b" stroke-width="4" stroke-linecap="round" />
+                        <!-- Gwen Iconic Eye Patches -->
+                        <path d="M38 56 C44 51, 53 54, 54 63 C48 66, 40 64, 38 56 Z" fill="#09090b" stroke="#ffffff" stroke-width="2" />
+                        <path d="M82 56 C76 51, 67 54, 66 63 C72 66, 80 64, 82 56 Z" fill="#09090b" stroke="#ffffff" stroke-width="2" />
+                        <!-- Subtle Mask Webbing -->
+                        <path d="M60 34 V92 M34 52 L86 52 M38 70 L82 70" stroke="#09090b" stroke-width="1.1" opacity="0.45" />
+                        <!-- Gwen Web-Shooting Hand -->
+                        <path d="M86 72 L114 58" stroke="#ffffff" stroke-width="3" stroke-linecap="round" />
+                        <circle cx="115" cy="57" r="4" fill="#ffffff" />
+                    </svg>
+                    <div>
+                        <span class="inline-block font-comic text-sm px-2.5 py-0.5 rounded-full bg-white text-black mb-1">
+                            GHOST-SPIDER • THWIP!
+                        </span>
+                        <h2 id="gwen-status-heading" class="font-comic text-2xl sm:text-3xl text-white">
+                            SPIDER-GWEN IS PULLING THE LETTER OPEN FOR EMIREIN!
+                        </h2>
+                        <p class="text-sm text-zinc-300 mt-0.5">
+                            Shooting twin monochrome web-lines to unseal your Spider-Man's message...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STATE 3: OPENED LOVE LETTER FOR EMIREIN + COLOR SPIDER-MAN PEEK   -->
+        <!-- ================================================================= -->
+        <section id="opened-letter-section" class="hidden mt-6 animate-letter-open">
+
+            <!-- Classic Red & Blue Spider-Man Peeking Shyly Yet Confidently Over Letter -->
+            <div class="animate-spidey-peek relative z-10 -mb-5 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5 px-3">
+                <!-- Illustrated Spider-Man in Classic Red & Blue Suit (Intentional Color Contrast) -->
+                <div class="relative shrink-0">
+                    <svg class="w-28 h-28 sm:w-32 sm:h-32 drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)]" viewBox="0 0 140 140" fill="none">
+                        <!-- Blue Shoulders / Torso Peek -->
+                        <path d="M28 136 C32 104, 108 104, 112 136 Z" fill="#1d4ed8" stroke="#09090b" stroke-width="3.5" />
+                        <!-- Red Chest V-Panel -->
+                        <path d="M44 136 L70 102 L96 136 Z" fill="#dc2626" stroke="#09090b" stroke-width="3" />
+                        <!-- Red Spider-Man Mask & Head -->
+                        <path d="M36 62 C36 30, 104 30, 104 62 C104 90, 89 106, 70 106 C51 106, 36 90, 36 62 Z" fill="#dc2626" stroke="#09090b" stroke-width="3.5" />
+                        <!-- Classic Black Webbing Lines on Red Mask -->
+                        <path d="M70 34 V104 M40 54 L100 54 M43 72 L97 72 M48 88 L92 88 M46 39 L94 93 M94 39 L46 93" stroke="#09090b" stroke-width="1.35" opacity="0.85" />
+                        <!-- Expressive White Spider-Eyes with Black Borders -->
+                        <path d="M43 60 C50 53, 62 56, 63 68 C55 72, 45 70, 43 60 Z" fill="#ffffff" stroke="#09090b" stroke-width="2.8" />
+                        <path d="M97 60 C90 53, 78 56, 77 68 C85 72, 95 70, 97 60 Z" fill="#ffffff" stroke="#09090b" stroke-width="2.8" />
+                        <!-- Shy Blush Marks -->
+                        <ellipse cx="47" cy="76" rx="5.5" ry="3" fill="#fca5a5" opacity="0.85" />
+                        <ellipse cx="93" cy="76" rx="5.5" ry="3" fill="#fca5a5" opacity="0.85" />
+                        <!-- Confident Hand Giving a Little Wave / Heart -->
+                        <path d="M98 118 C112 104, 124 98, 128 106 C132 114, 118 126, 104 132 Z" fill="#dc2626" stroke="#09090b" stroke-width="3" />
+                    </svg>
+                </div>
+
+                <!-- Shy Yet Confident Speech Bubble -->
+                <div class="relative bg-white text-black border-[3px] border-black rounded-2xl px-4 py-3 comic-shadow max-w-md text-center sm:text-left">
+                    <p id="spidey-shy-bubble" class="font-letter font-bold text-xl sm:text-2xl leading-tight">
+                        "H-hey Emirein... I know I act cool swinging over the city, but with you I'm a little shy—and 100% sure I'm yours."
+                    </p>
+                    <span class="inline-block mt-1 font-comic text-xs tracking-wider px-2 py-0.5 rounded bg-red-600 text-white">
+                        YOUR SPIDER-MAN • SHY &amp; SURE
+                    </span>
+                </div>
+            </div>
+
+            <!-- Monochrome Comic Love Letter Paper -->
+            <article class="relative rounded-3xl bg-zinc-100 text-zinc-950 border-[3px] border-white p-6 sm:p-10 pt-10 sm:pt-12 comic-shadow-white">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-zinc-900/20 pb-4 mb-6">
+                    <div>
+                        <span class="font-comic text-sm tracking-wider uppercase px-2.5 py-0.5 rounded bg-black text-white">
+                            CONFIDENTIAL • HEART-VERSE
+                        </span>
+                        <h2 id="letter-headline" class="font-comic text-3xl sm:text-4xl text-black mt-1">
+                            FOR EMIREIN, FROM YOUR SPIDER-MAN
+                        </h2>
+                    </div>
+                    <p id="letter-date" class="font-display text-xs sm:text-sm font-bold text-zinc-600">
+                        Every Universe • Today &amp; Always
+                    </p>
+                </div>
+
+                <!-- Letter Salutation & Body -->
+                <div class="space-y-4">
+                    <p id="letter-greeting" class="font-letter font-bold text-3xl sm:text-4xl text-black">
+                        My Dearest Emirein,
+                    </p>
+                    <div id="letter-body" class="font-letter text-2xl sm:text-3xl leading-relaxed text-zinc-900 space-y-4 whitespace-pre-line">Out of every timeline, dimension, and skyline I could ever swing across, landing next to you is my favorite place to be. Even when Spider-Gwen shoots a web to open this up for me, my heart still skips a beat whenever I think about you.
+
+I might look brave swinging between buildings, Baby, but when it comes to how much I care about you, I get a little shy because you mean everything to me. Yet I'm completely confident in one thing: I want to stand by your side, protect your smile, and love you through every single chapter ahead. I will take care of you. I will make you happy. I will never get tired fighting crimes and kicking their butts when after all of those fights I will be able to see your smile, again. </div>
+                    <div class="pt-3 text-right">
+                        <p id="letter-signature" class="font-letter font-bold text-3xl sm:text-4xl text-black">
+                            Forever Yours, Your Spider-Man ❤️🕸️
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Interactive 3 Flip Cards: Multiverse Truths About Us -->
+                <div class="mt-8 pt-6 border-t-2 border-zinc-900/20">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <h3 class="font-comic text-2xl text-black">3 MULTIVERSE TRUTHS ABOUT US</h3>
+                        <span class="text-xs font-display font-bold uppercase tracking-wider text-zinc-600">
+                            Tap a card to flip
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <!-- Card 1 -->
+                        <div class="flip-card" role="button" tabindex="0" aria-label="Flip truth card 1">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face rounded-2xl bg-zinc-950 text-white border-2 border-black p-4 flex flex-col items-center justify-center text-center comic-shadow">
+                                    <span class="font-comic text-xs px-2 py-0.5 rounded bg-white text-black mb-2">TRUTH #01</span>
+                                    <p id="card1-front" class="font-comic text-xl">MY SPIDER-SENSE</p>
+                                    <span class="mt-2 text-[11px] text-zinc-400 font-display">Tap to reveal</span>
+                                </div>
+                                <div class="flip-card-face flip-card-back rounded-2xl bg-white text-black border-2 border-black p-4 flex items-center justify-center text-center comic-shadow">
+                                    <p id="card1-back" class="font-letter font-bold text-xl leading-snug">
+                                        It always tingles with happiness whenever you laugh or text me, Emirein.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 2 -->
+                        <div class="flip-card" role="button" tabindex="0" aria-label="Flip truth card 2">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face rounded-2xl bg-zinc-950 text-white border-2 border-black p-4 flex flex-col items-center justify-center text-center comic-shadow">
+                                    <span class="font-comic text-xs px-2 py-0.5 rounded bg-white text-black mb-2">TRUTH #02</span>
+                                    <p id="card2-front" class="font-comic text-xl">ANY DIMENSION</p>
+                                    <span class="mt-2 text-[11px] text-zinc-400 font-display">Tap to reveal</span>
+                                </div>
+                                <div class="flip-card-face flip-card-back rounded-2xl bg-white text-black border-2 border-black p-4 flex items-center justify-center text-center comic-shadow">
+                                    <p id="card2-back" class="font-letter font-bold text-xl leading-snug">
+                                        In every single universe, I would still find my way back to you.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3 -->
+                        <div class="flip-card" role="button" tabindex="0" aria-label="Flip truth card 3">
+                            <div class="flip-card-inner">
+                                <div class="flip-card-face rounded-2xl bg-zinc-950 text-white border-2 border-black p-4 flex flex-col items-center justify-center text-center comic-shadow">
+                                    <span class="font-comic text-xs px-2 py-0.5 rounded bg-white text-black mb-2">TRUTH #03</span>
+                                    <p id="card3-front" class="font-comic text-xl">SHY &amp; STEADFAST</p>
+                                    <span class="mt-2 text-[11px] text-zinc-400 font-display">Tap to reveal</span>
+                                </div>
+                                <div class="flip-card-face flip-card-back rounded-2xl bg-white text-black border-2 border-black p-4 flex items-center justify-center text-center comic-shadow">
+                                    <p id="card3-back" class="font-letter font-bold text-xl leading-snug">
+                                        A little shy around your heart, yet endlessly proud to call you mine.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons Inside Letter -->
+                <div class="mt-8 pt-5 border-t-2 border-zinc-900/20 flex flex-wrap items-center justify-between gap-3">
+                    <button id="shoot-love-webs-btn" type="button"
+                        class="px-4 py-2.5 rounded-full bg-black hover:bg-zinc-800 text-white font-comic text-lg tracking-wider border-2 border-black comic-shadow transition transform active:scale-95">
+                        🕸️ SHOOT WEBS OF LOVE (THWIP!)
+                    </button>
+
+                    <button id="letter-portal-btn" type="button"
+                        class="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-black text-amber-300 font-comic text-xl tracking-wider border-2 border-black comic-shadow transition transform active:scale-95">
+                        🌀 OPEN DR. STRANGE PORTAL
+                    </button>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- AVENGERS PORTAL CHAIN & THANOS INFINITY GAUNTLET FINALE MODAL         -->
+    <!-- ===================================================================== -->
+    <div id="avengers-portal-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="portal-hero-title">
+        <div id="portal-card-shell" class="relative w-full max-w-lg rounded-3xl bg-zinc-950 border-[3px] border-amber-400/90 p-5 sm:p-7 text-white shadow-[0_0_55px_rgba(251,191,36,0.3)] my-auto">
+
+            <!-- Top Close Modal X Button -->
+            <button id="modal-dismiss-x-btn" type="button" aria-label="Dismiss portal modal"
+                class="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-600 flex items-center justify-center font-bold transition">
+                ✕
+            </button>
+
+            <!-- VIEW A: HERO SLING-RING PORTAL DIALOGUE VIEW -->
+            <div id="portal-hero-view" class="relative z-10 flex flex-col items-center text-center">
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-3 pr-8">
+                    <span id="portal-step-badge" class="font-comic text-sm sm:text-base tracking-wider px-3 py-1 rounded-full bg-amber-400 text-black border border-black">
+                        PORTAL #1 • DOCTOR STRANGE
+                    </span>
+                    <span id="portal-counter-badge" class="font-display text-xs font-bold px-2.5 py-1 rounded-full bg-zinc-900 text-amber-200 border border-amber-400/40">
+                        Avengers Called: 1
+                    </span>
+                </div>
+
+                <!-- Spinning Sling-Ring Portal + Illustrated Hero Container -->
+                <div class="relative w-48 h-48 sm:w-52 sm:h-52 flex items-center justify-center my-1">
+                    <!-- Glowing Eldritch Aura -->
+                    <div id="portal-glow-ring" class="animate-portal-glow absolute inset-3 rounded-full bg-gradient-to-tr from-amber-500/35 via-orange-400/20 to-yellow-300/30 blur-md"></div>
+
+                    <!-- Spinning Sling-Ring Sparks SVG -->
+                    <svg id="portal-ring-svg" class="animate-portal-spin absolute inset-0 w-full h-full" viewBox="0 0 200 200" fill="none">
+                        <circle cx="100" cy="100" r="88" stroke="#fbbf24" stroke-width="3.5" stroke-dasharray="14 8 6 8" />
+                        <circle cx="100" cy="100" r="78" stroke="#f97316" stroke-width="2" stroke-dasharray="5 9" />
+                        <circle cx="100" cy="12" r="4" fill="#fef08a" />
+                        <circle cx="184" cy="100" r="3.5" fill="#fdba74" />
+                        <circle cx="100" cy="188" r="4" fill="#fef08a" />
+                        <circle cx="16" cy="100" r="3.5" fill="#fdba74" />
+                    </svg>
+
+                    <!-- Dynamic Hero Illustration Target -->
+                    <div id="portal-hero-artwork" class="animate-hero-enter relative z-10 w-36 h-36 sm:w-40 sm:h-40 flex items-center justify-center"></div>
+                </div>
+
+                <!-- Hero Name & Dialogue -->
+                <h2 id="portal-hero-title" class="font-comic text-3xl sm:text-4xl text-amber-300 tracking-wide mt-1">
+                    DOCTOR STRANGE
+                </h2>
+                <p id="portal-hero-subtitle" class="text-xs uppercase tracking-widest text-zinc-400 font-display font-bold mb-3">
+                    Master of the Mystic Arts
+                </p>
+
+                <div class="w-full rounded-2xl bg-black/85 border-2 border-amber-400/50 p-4 text-center">
+                    <p id="portal-hero-quote" class="font-letter italic font-bold text-2xl sm:text-3xl text-white leading-snug">
+                        "Hey Kid, are you going to come with him or not? The universe is collapsing"
+                    </p>
+                </div>
+
+                <!-- Choice Buttons -->
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+                    <button id="portal-come-with-him-btn" type="button"
+                        class="w-full sm:flex-1 px-5 py-3 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 hover:brightness-110 text-white font-comic text-xl tracking-wider border-2 border-white shadow-[0_0_20px_rgba(244,63,94,0.45)] transition transform active:scale-95">
+                        I'M COMING WITH HIM! ❤️
+                    </button>
+                    <button id="portal-close-btn" type="button"
+                        class="w-full sm:w-auto px-5 py-3 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-200 hover:text-white font-display font-bold text-sm border-2 border-zinc-500 transition transform active:scale-95">
+                        Close the Portal
+                    </button>
+                </div>
+            </div>
+
+            <!-- VIEW B: THANOS INFINITY GAUNTLET SNAP FINALE VIEW -->
+            <div id="thanos-finale-view" class="hidden relative z-10 flex-col items-center text-center">
+                <div class="flex flex-wrap items-center justify-center gap-2 mb-3 pr-8">
+                    <span class="font-comic text-sm sm:text-base tracking-wider px-3 py-1 rounded-full bg-purple-600 text-white border border-amber-300">
+                        INFINITY GAUNTLET • SNAP FINALE
+                    </span>
+                    <span class="font-display text-xs font-bold px-2.5 py-1 rounded-full bg-zinc-900 text-amber-300 border border-purple-400/50">
+                        6 / 6 STONES ALIGNED
+                    </span>
+                </div>
+
+                <!-- Thanos + Infinity Gauntlet + Shockwave Ring -->
+                <div class="relative w-52 h-52 sm:w-56 sm:h-56 flex items-center justify-center my-1">
+                    <div id="thanos-shockwave-el"
+                        class="pointer-events-none absolute w-36 h-36 rounded-full border-4 border-amber-300 shadow-[0_0_35px_#fbbf24,inset_0_0_25px_#a855f7]">
+                    </div>
+                    <div class="animate-portal-glow absolute inset-4 rounded-full bg-gradient-to-tr from-purple-700/45 via-amber-400/30 to-fuchsia-500/40 blur-md"></div>
+
+                    <div id="thanos-artwork-el" class="relative z-10 w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center">
+                        <svg class="w-40 h-40 sm:w-44 sm:h-44 overflow-visible" viewBox="0 0 180 180" fill="none">
+                            <!-- Thanos Titan Head & Helmet -->
+                            <path d="M56 54 C56 32, 124 32, 124 54 C124 78, 110 92, 90 92 C70 92, 56 78, 56 54 Z" fill="#7e22ce" stroke="#facc15" stroke-width="3" />
+                            <path d="M53 48 L66 30 L90 42 L114 30 L127 48 L114 44 L90 52 L66 44 Z" fill="#eab308" stroke="#4c1d95" stroke-width="2" />
+                            <circle cx="75" cy="60" r="2.7" fill="#fef08a" />
+                            <circle cx="105" cy="60" r="2.7" fill="#fef08a" />
+                            <path d="M74 77 Q90 85 106 77" stroke="#fef08a" stroke-width="2.5" stroke-linecap="round" fill="none" />
+
+                            <!-- Thanos Armor Torso -->
+                            <path d="M44 100 C52 84, 128 84, 136 100 L146 154 L34 154 Z" fill="#1e3a8a" stroke="#eab308" stroke-width="3.5" />
+                            <path d="M54 96 L126 96 L122 114 L58 114 Z" fill="#eab308" />
+
+                            <!-- Golden Infinity Gauntlet Snapping with All 6 Infinity Stones -->
+                            <g id="gauntlet-snap-group">
+                                <path d="M114 114 L152 86 L166 102 L134 134 Z" fill="#eab308" stroke="#fef08a" stroke-width="2.5" stroke-linejoin="round" />
+                                <path d="M150 86 L167 71" stroke="#fef08a" stroke-width="6" stroke-linecap="round" />
+                                <path d="M157 92 L174 81" stroke="#fef08a" stroke-width="6" stroke-linecap="round" />
+                                <!-- Power (Purple) -->
+                                <circle cx="126" cy="121" r="4.6" fill="#a855f7" stroke="#ffffff" stroke-width="0.9" />
+                                <!-- Space (Blue) -->
+                                <circle cx="132" cy="112" r="4.6" fill="#3b82f6" stroke="#ffffff" stroke-width="0.9" />
+                                <!-- Reality (Red) -->
+                                <circle cx="140" cy="105" r="4.6" fill="#ef4444" stroke="#ffffff" stroke-width="0.9" />
+                                <!-- Soul (Orange) -->
+                                <circle cx="143" cy="116" r="4.6" fill="#f97316" stroke="#ffffff" stroke-width="0.9" />
+                                <!-- Time (Green) -->
+                                <circle cx="135" cy="126" r="4.6" fill="#22c55e" stroke="#ffffff" stroke-width="0.9" />
+                                <!-- Mind (Yellow) -->
+                                <circle cx="148" cy="98" r="4.6" fill="#facc15" stroke="#ffffff" stroke-width="0.9" />
+                            </g>
+                        </svg>
+                    </div>
+                </div>
+
+                <div class="font-comic text-2xl sm:text-3xl tracking-widest text-amber-300 drop-shadow-[0_0_12px_rgba(251,191,36,0.7)] mb-2">
+                    *SNAP!* — THANOS SPEAKS
+                </div>
+
+                <div class="w-full rounded-2xl bg-black/85 border-2 border-purple-400/80 p-4 sm:p-5 text-center">
+                    <p id="thanos-promise-quote" class="font-letter italic font-bold text-xl sm:text-2xl text-white leading-snug">
+                        "I will use the Infinity Stones so that you and <span id="thanos-recipient-span" class="text-amber-300 underline decoration-pink-500">Emirein</span> can live happily and love each other unconditionally."
+                    </p>
+                </div>
+
+                <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-2.5 w-full">
+                    <button id="thanos-replay-snap-btn" type="button"
+                        class="px-4 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-amber-300 font-display font-bold text-xs uppercase tracking-wider border border-amber-400/60 transition transform active:scale-95">
+                        ⚡ Replay Snap
+                    </button>
+                    <button id="thanos-back-letter-btn" type="button"
+                        class="flex-1 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600 via-pink-500 to-amber-400 hover:brightness-110 text-white font-comic text-lg tracking-wider border-2 border-white transition transform active:scale-95">
+                        BACK TO LETTER ❤️
+                    </button>
+                    <button id="thanos-restart-portals-btn" type="button"
+                        class="px-4 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-display font-bold text-xs uppercase tracking-wider border border-zinc-600 transition transform active:scale-95">
+                        Restart Portals
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CUSTOMIZE LETTER MODAL                                                -->
+    <!-- ===================================================================== -->
+    <div id="customize-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="customize-modal-title">
+        <div class="relative w-full max-w-xl rounded-3xl bg-zinc-950 border-[3px] border-white p-6 text-white comic-shadow-white my-auto max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-zinc-800">
+                <h2 id="customize-modal-title" class="font-comic text-3xl text-white">CUSTOMIZE LETTER FOR EMIREIN</h2>
+                <button id="close-customize-btn" type="button" aria-label="Close customize modal"
+                    class="w-9 h-9 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-white border border-zinc-600 flex items-center justify-center font-bold">
+                    ✕
+                </button>
+            </div>
+
+            <form id="customize-form" class="mt-4 space-y-4 text-sm">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="input-recipient" class="block font-display font-bold text-xs uppercase text-zinc-300 mb-1">
+                            Her Name
+                        </label>
+                        <input id="input-recipient" type="text" required
+                            class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-white px-3 py-2 text-white outline-none" />
+                    </div>
+                    <div>
+                        <label for="input-date" class="block font-display font-bold text-xs uppercase text-zinc-300 mb-1">
+                            Date / Dimension Tag
+                        </label>
+                        <input id="input-date" type="text"
+                            class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-white px-3 py-2 text-white outline-none" />
+                    </div>
+                </div>
+
+                <div>
+                    <label for="input-greeting" class="block font-display font-bold text-xs uppercase text-zinc-300 mb-1">
+                        Greeting Line
+                    </label>
+                    <input id="input-greeting" type="text"
+                        class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-white px-3 py-2 text-white outline-none" />
+                </div>
+
+                <div>
+                    <label for="input-body" class="block font-display font-bold text-xs uppercase text-zinc-300 mb-1">
+                        Your Love Letter Message
+                    </label>
+                    <textarea id="input-body" rows="5" required
+                        class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-white px-3 py-2 text-white outline-none"></textarea>
+                </div>
+
+                <div>
+                    <label for="input-signature" class="block font-display font-bold text-xs uppercase text-zinc-300 mb-1">
+                        Signature
+                    </label>
+                    <input id="input-signature" type="text"
+                        class="w-full rounded-xl bg-zinc-900 border border-zinc-700 focus:border-white px-3 py-2 text-white outline-none" />
+                </div>
+
+                <div class="pt-2 border-t border-zinc-800 space-y-2.5">
+                    <p class="font-display font-bold text-xs uppercase text-zinc-300">3 Flip Cards ("Multiverse Truths")</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <input id="input-card1-front" type="text" placeholder="Card 1 Front" class="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-white text-xs" />
+                        <input id="input-card1-back" type="text" placeholder="Card 1 Back" class="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-white text-xs" />
+                        <input id="input-card2-front" type="text" placeholder="Card 2 Front" class="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-white text-xs" />
+                        <input id="input-card2-back" type="text" placeholder="Card 2 Back" class="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-white text-xs" />
+                        <input id="input-card3-front" type="text" placeholder="Card 3 Front" class="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-white text-xs" />
+                        <input id="input-card3-back" type="text" placeholder="Card 3 Back" class="rounded-xl bg-zinc-900 border border-zinc-700 px-3 py-1.5 text-white text-xs" />
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-3">
+                    <button id="reset-defaults-btn" type="button"
+                        class="px-4 py-2 rounded-full bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-700 font-display font-bold text-xs">
+                        Reset Defaults
+                    </button>
+                    <button type="submit"
+                        class="px-6 py-2.5 rounded-full bg-white hover:bg-zinc-200 text-black font-comic text-xl tracking-wider border-2 border-black">
+                        SAVE CHANGES
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toast-banner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 translate-y-4 px-4 py-2 rounded-full bg-white text-black font-display font-bold text-xs sm:text-sm border-2 border-black comic-shadow">
+        <span id="toast-message">Ready!</span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'spiderverse_emirein_love_letter_v1';
+
+            const DEFAULT_DATA = {
+                recipient: 'Emirein',
+                date: 'Every Universe • Today & Always',
+                greeting: 'My Dearest Emirein,',
+                body: `Out of every timeline, dimension, and skyline I could ever swing across, landing next to you is my favorite place to be. Even when Spider-Gwen shoots a web to open this up for me, my heart still skips a beat whenever I think about you.
+
+I might look brave swinging between buildings, Emirein, but when it comes to how much I care about you, I get a little shy because you mean everything to me. Yet I'm completely confident in one thing: I want to stand by your side, protect your smile, and love you through every single chapter ahead.`,
+                signature: 'Forever Yours, Your Spider-Man ❤️🕸️',
+                card1Front: 'MY SPIDER-SENSE',
+                card1Back: 'It always tingles with happiness whenever you laugh or text me, Emirein.',
+                card2Front: 'ANY DIMENSION',
+                card2Back: 'In every single universe, I would still find my way back to you.',
+                card3Front: 'SHY & STEADFAST',
+                card3Back: 'A little shy around your heart, yet endlessly proud to call you mine.'
+            };
+
+            // Avengers Portal Sequence:
+            // Step 0: Doctor Strange
+            // Step 1: Iron Man (1st "Close the Portal")
+            // Step 2: Captain America (2nd "Close the Portal")
+            // Step 3+: Full Avengers Roster Loop on every subsequent "Close the Portal"
+            const AVENGERS_ROSTER = [
+                {
+                    name: 'DOCTOR STRANGE',
+                    role: 'Master of the Mystic Arts',
+                    badgeColor: 'bg-amber-400 text-black',
+                    quote: 'Hey Kid, are you going to come with him or not? The universe is collapsing',
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M24 128 C28 92, 112 92, 116 128 Z" fill="#991b1b" stroke="#facc15" stroke-width="3" />
+                            <circle cx="70" cy="60" r="26" fill="#f3c69f" stroke="#18181b" stroke-width="3" />
+                            <path d="M44 54 C46 32, 94 32, 96 54 C92 44, 82 40, 70 40 C58 40, 48 44, 44 54 Z" fill="#475569" stroke="#09090b" stroke-width="2.5" />
+                            <path d="M56 76 Q70 84 84 76" stroke="#334155" stroke-width="2.5" stroke-linecap="round" />
+                            <circle cx="60" cy="58" r="2.5" fill="#09090b" />
+                            <circle cx="80" cy="58" r="2.5" fill="#09090b" />
+                            <circle cx="70" cy="108" r="7" fill="#facc15" stroke="#b45309" stroke-width="2" />
+                            <circle cx="70" cy="108" r="3" fill="#22c55e" />
+                        </svg>`
+                },
+                {
+                    name: 'IRON MAN',
+                    role: 'Genius, Billionaire, Armor Avenger',
+                    badgeColor: 'bg-red-600 text-white',
+                    quote: "Hey Kid, He's not gonna be happy without you",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M32 130 C36 96, 104 96, 108 130 Z" fill="#b91c1c" stroke="#facc15" stroke-width="3" />
+                            <circle cx="70" cy="112" r="8" fill="#e0f2fe" stroke="#facc15" stroke-width="2.5" />
+                            <path d="M42 62 C42 32, 98 32, 98 62 C98 88, 86 102, 70 102 C54 102, 42 88, 42 62 Z" fill="#dc2626" stroke="#facc15" stroke-width="3.2" />
+                            <path d="M52 54 L90 54 L84 88 L56 88 Z" fill="#eab308" stroke="#7f1d1d" stroke-width="2" />
+                            <rect x="52" y="61" width="13" height="5" rx="2" fill="#67e8f9" />
+                            <rect x="75" y="61" width="13" height="5" rx="2" fill="#67e8f9" />
+                        </svg>`
+                },
+                {
+                    name: 'CAPTAIN AMERICA',
+                    role: 'First Avenger • Steve Rogers',
+                    badgeColor: 'bg-blue-700 text-white',
+                    quote: "Listen to me—even when everything feels uncertain, showing up for the one who truly cares for you is the bravest thing you can do. Come with him!",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M32 130 C36 96, 104 96, 108 130 Z" fill="#1d4ed8" stroke="#ffffff" stroke-width="2.5" />
+                            <path d="M42 60 C42 32, 98 32, 98 60 C98 86, 85 100, 70 100 C55 100, 42 86, 42 60 Z" fill="#2563eb" stroke="#09090b" stroke-width="3" />
+                            <path d="M52 54 C52 44, 88 44, 88 54 C88 76, 80 88, 70 88 C60 88, 52 76, 52 54 Z" fill="#f3c69f" stroke="#1e3a8a" stroke-width="2" />
+                            <polygon points="70,36 73,44 81,44 75,49 77,57 70,52 63,57 65,49 59,44 67,44" fill="#ffffff" />
+                            <circle cx="98" cy="104" r="22" fill="#dc2626" stroke="#ffffff" stroke-width="3" />
+                            <circle cx="98" cy="104" r="14" fill="#ffffff" />
+                            <circle cx="98" cy="104" r="8" fill="#1d4ed8" />
+                        </svg>`
+                },
+                {
+                    name: 'THOR',
+                    role: 'God of Thunder',
+                    badgeColor: 'bg-sky-500 text-black',
+                    quote: 'By the thunder of Asgard, a bond as strong as yours should never be left waiting across the realms! Join him now!',
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M30 130 L40 94 L100 94 L110 130 Z" fill="#1e293b" stroke="#facc15" stroke-width="3" />
+                            <circle cx="70" cy="60" r="25" fill="#f3c69f" stroke="#09090b" stroke-width="3" />
+                            <path d="M36 46 L52 38 L52 56 Z" fill="#e2e8f0" stroke="#09090b" stroke-width="2" />
+                            <path d="M104 46 L88 38 L88 56 Z" fill="#e2e8f0" stroke="#09090b" stroke-width="2" />
+                            <rect x="92" y="82" width="22" height="16" rx="2" fill="#94a3b8" stroke="#09090b" stroke-width="2.5" />
+                            <line x1="103" y1="98" x2="103" y2="122" stroke="#78350f" stroke-width="4" />
+                        </svg>`
+                },
+                {
+                    name: 'THE HULK',
+                    role: 'Bruce Banner • Strongest Avenger',
+                    badgeColor: 'bg-emerald-500 text-black',
+                    quote: 'Hulk say true love strongest thing in universe! Don’t close portal—go be happy with him!',
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M24 132 C28 90, 112 90, 116 132 Z" fill="#22c55e" stroke="#052e16" stroke-width="3.5" />
+                            <circle cx="70" cy="60" r="27" fill="#4ade80" stroke="#052e16" stroke-width="3.5" />
+                            <path d="M40 42 C46 26, 94 26, 100 42" stroke="#14532d" stroke-width="8" stroke-linecap="round" />
+                            <path d="M55 76 Q70 86 85 76" stroke="#052e16" stroke-width="3" stroke-linecap="round" />
+                        </svg>`
+                },
+                {
+                    name: 'BLACK WIDOW',
+                    role: 'Natasha Romanoff • Master Spy',
+                    badgeColor: 'bg-rose-600 text-white',
+                    quote: "No disguises, no secret missions—he genuinely cares about you. Step through the portal and give it a chance.",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M34 130 C38 96, 102 96, 106 130 Z" fill="#18181b" stroke="#dc2626" stroke-width="2.5" />
+                            <path d="M42 56 C42 28, 98 28, 98 56 C98 84, 86 98, 70 98 C54 98, 42 84, 42 56 Z" fill="#b91c1c" stroke="#09090b" stroke-width="3" />
+                            <circle cx="70" cy="62" r="21" fill="#f3c69f" stroke="#09090b" stroke-width="2.5" />
+                            <polygon points="70,104 64,116 76,116" fill="#dc2626" />
+                        </svg>`
+                },
+                {
+                    name: 'HAWKEYE',
+                    role: 'Clint Barton • Sharpshooter',
+                    badgeColor: 'bg-purple-600 text-white',
+                    quote: "I never miss my target, and I can tell you're his bullseye. Don't shut the portal—go with him!",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M34 130 L44 94 L96 94 L106 130 Z" fill="#4c1d95" stroke="#18181b" stroke-width="3" />
+                            <circle cx="70" cy="62" r="24" fill="#f3c69f" stroke="#09090b" stroke-width="3" />
+                            <path d="M46 56 L94 56" stroke="#4c1d95" stroke-width="5" />
+                        </svg>`
+                },
+                {
+                    name: 'SCARLET WITCH',
+                    role: 'Wanda Maximoff • Chaos Magic',
+                    badgeColor: 'bg-red-500 text-white',
+                    quote: "I've seen how real love bends reality itself. Let the portal stay open and go be with him.",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M34 130 L42 94 L98 94 L106 130 Z" fill="#991b1b" stroke="#09090b" stroke-width="3" />
+                            <circle cx="70" cy="62" r="24" fill="#f3c69f" stroke="#09090b" stroke-width="3" />
+                            <path d="M46 52 Q70 40 94 52" stroke="#ef4444" stroke-width="3.5" />
+                            <circle cx="70" cy="46" r="3" fill="#fca5a5" />
+                        </svg>`
+                },
+                {
+                    name: 'VISION',
+                    role: 'Synthezoid Avenger',
+                    badgeColor: 'bg-teal-500 text-black',
+                    quote: "A thing isn't beautiful because it lasts—it's because you choose each other. Go with him!",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M34 130 L44 94 L96 94 L106 130 Z" fill="#15803d" stroke="#facc15" stroke-width="2.5" />
+                            <circle cx="70" cy="62" r="24" fill="#a855f7" stroke="#facc15" stroke-width="3" />
+                            <circle cx="70" cy="48" r="4.5" fill="#facc15" />
+                        </svg>`
+                },
+                {
+                    name: 'FALCON',
+                    role: 'Sam Wilson • Winged Avenger',
+                    badgeColor: 'bg-slate-200 text-black',
+                    quote: "On your left! No need to run—he's waiting for you right on the other side of this portal.",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M22 114 L46 94 L94 94 L118 114 L96 130 L44 130 Z" fill="#f8fafc" stroke="#dc2626" stroke-width="3" />
+                            <circle cx="70" cy="60" r="23" fill="#78350f" stroke="#09090b" stroke-width="3" />
+                        </svg>`
+                },
+                {
+                    name: 'BLACK PANTHER',
+                    role: 'T’Challa • King of Wakanda',
+                    badgeColor: 'bg-violet-700 text-white',
+                    quote: "In Wakanda, loyalty and love are royal honors. Answer his call and step through with him.",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M32 130 C36 96, 104 96, 108 130 Z" fill="#18181b" stroke="#a855f7" stroke-width="2.5" />
+                            <circle cx="70" cy="62" r="25" fill="#18181b" stroke="#a855f7" stroke-width="3" />
+                            <ellipse cx="58" cy="60" rx="5" ry="3" fill="#d8b4fe" />
+                            <ellipse cx="82" cy="60" rx="5" ry="3" fill="#d8b4fe" />
+                        </svg>`
+                },
+                {
+                    name: 'ANT-MAN',
+                    role: 'Scott Lang • Quantum Avenger',
+                    badgeColor: 'bg-red-500 text-white',
+                    quote: "Okay, even in the Quantum Realm I can see how much he likes you! Come with him before I shrink the portal!",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M34 130 L44 94 L96 94 L106 130 Z" fill="#dc2626" stroke="#cbd5e1" stroke-width="2.5" />
+                            <circle cx="70" cy="62" r="24" fill="#dc2626" stroke="#94a3b8" stroke-width="3" />
+                            <ellipse cx="70" cy="60" rx="16" ry="7" fill="#38bdf8" opacity="0.85" />
+                        </svg>`
+                },
+                {
+                    name: 'WAR MACHINE',
+                    role: 'James Rhodes • Armored Ally',
+                    badgeColor: 'bg-zinc-400 text-black',
+                    quote: "Boom, you looking for this? A great partner who's crazy about you! Go with him already!",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M32 130 L42 94 L98 94 L108 130 Z" fill="#52525b" stroke="#e4e4e7" stroke-width="3" />
+                            <circle cx="70" cy="62" r="24" fill="#71717a" stroke="#e4e4e7" stroke-width="3" />
+                            <rect x="53" y="58" width="12" height="5" rx="2" fill="#ef4444" />
+                            <rect x="75" y="58" width="12" height="5" rx="2" fill="#ef4444" />
+                        </svg>`
+                },
+                {
+                    name: 'NEBULA',
+                    role: 'Cosmic Guardian',
+                    badgeColor: 'bg-cyan-500 text-black',
+                    quote: "I know what loyalty means. He's standing right there for you—don't close the portal.",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M36 130 L46 94 L94 94 L104 130 Z" fill="#1e293b" stroke="#38bdf8" stroke-width="2.5" />
+                            <circle cx="70" cy="62" r="24" fill="#38bdf8" stroke="#09090b" stroke-width="3" />
+                            <line x1="70" y1="38" x2="70" y2="86" stroke="#0f172a" stroke-width="1.5" />
+                        </svg>`
+                },
+                {
+                    name: 'ROCKET RACCOON',
+                    role: 'Master Tactician • Guardians',
+                    badgeColor: 'bg-amber-600 text-white',
+                    quote: "Hey! How many times are you gonna close this portal?! Just say yes and go with him already!",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M36 130 L46 96 L94 96 L104 130 Z" fill="#7c2d12" stroke="#09090b" stroke-width="3" />
+                            <circle cx="70" cy="64" r="23" fill="#a16207" stroke="#09090b" stroke-width="3" />
+                            <polygon points="48,46 42,26 60,40" fill="#78350f" stroke="#09090b" stroke-width="2.5" />
+                            <polygon points="92,46 98,26 80,40" fill="#78350f" stroke="#09090b" stroke-width="2.5" />
+                        </svg>`
+                },
+                {
+                    name: 'GROOT',
+                    role: 'Flora Colossus',
+                    badgeColor: 'bg-lime-500 text-black',
+                    quote: "I am Groot! (Translation: He loves you so much—come with him!)",
+                    svg: `
+                        <svg class="w-36 h-36" viewBox="0 0 140 140" fill="none">
+                            <path d="M36 130 L44 92 L96 92 L104 130 Z" fill="#78350f" stroke="#365314" stroke-width="3" />
+                            <rect x="46" y="34" width="48" height="58" rx="18" fill="#92400e" stroke="#451a03" stroke-width="3" />
+                            <path d="M54 34 L46 20 M70 34 L70 16 M86 34 L94 20" stroke="#65a30d" stroke-width="4" stroke-linecap="round" />
+                            <circle cx="60" cy="60" r="4" fill="#09090b" />
+                            <circle cx="80" cy="60" r="4" fill="#09090b" />
+                        </svg>`
+                }
+            ];
+
+            // --- DOM References (Every ID verified against HTML) ---
+            const sealedCoverView = document.getElementById('sealed-cover-view');
+            const coverTriggerCard = document.getElementById('cover-trigger-card');
+            const openLetterTriggerBtn = document.getElementById('open-letter-trigger-btn');
+            const replayWebOpenBtn = document.getElementById('replay-web-open-btn');
+            const gwenOpeningStage = document.getElementById('gwen-opening-stage');
+            const openedLetterSection = document.getElementById('opened-letter-section');
+            const shootLoveWebsBtn = document.getElementById('shoot-love-webs-btn');
+            const webCanvasLayer = document.getElementById('web-canvas-layer');
+
+            // Letter & Card Elements
+            const coverRecipientName = document.getElementById('cover-recipient-name');
+            const letterHeadline = document.getElementById('letter-headline');
+            const letterDate = document.getElementById('letter-date');
+            const letterGreeting = document.getElementById('letter-greeting');
+            const letterBody = document.getElementById('letter-body');
+            const letterSignature = document.getElementById('letter-signature');
+            const spideyShyBubble = document.getElementById('spidey-shy-bubble');
+            const card1Front = document.getElementById('card1-front');
+            const card1Back = document.getElementById('card1-back');
+            const card2Front = document.getElementById('card2-front');
+            const card2Back = document.getElementById('card2-back');
+            const card3Front = document.getElementById('card3-front');
+            const card3Back = document.getElementById('card3-back');
+
+            // Portal & Thanos Modal Elements
+            const portalModal = document.getElementById('avengers-portal-modal');
+            const portalCardShell = document.getElementById('portal-card-shell');
+            const headerPortalBtn = document.getElementById('header-portal-btn');
+            const letterPortalBtn = document.getElementById('letter-portal-btn');
+            const modalDismissXBtn = document.getElementById('modal-dismiss-x-btn');
+            const portalHeroView = document.getElementById('portal-hero-view');
+            const thanosFinaleView = document.getElementById('thanos-finale-view');
+            const portalStepBadge = document.getElementById('portal-step-badge');
+            const portalCounterBadge = document.getElementById('portal-counter-badge');
+            const portalHeroArtwork = document.getElementById('portal-hero-artwork');
+            const portalHeroTitle = document.getElementById('portal-hero-title');
+            const portalHeroSubtitle = document.getElementById('portal-hero-subtitle');
+            const portalHeroQuote = document.getElementById('portal-hero-quote');
+            const portalComeWithHimBtn = document.getElementById('portal-come-with-him-btn');
+            const portalCloseBtn = document.getElementById('portal-close-btn');
+
+            const thanosArtworkEl = document.getElementById('thanos-artwork-el');
+            const thanosShockwaveEl = document.getElementById('thanos-shockwave-el');
+            const thanosRecipientSpan = document.getElementById('thanos-recipient-span');
+            const thanosReplaySnapBtn = document.getElementById('thanos-replay-snap-btn');
+            const thanosBackLetterBtn = document.getElementById('thanos-back-letter-btn');
+            const thanosRestartPortalsBtn = document.getElementById('thanos-restart-portals-btn');
+
+            // Customize Modal Elements
+            const customizeModal = document.getElementById('customize-modal');
+            const openCustomizeBtn = document.getElementById('open-customize-btn');
+            const closeCustomizeBtn = document.getElementById('close-customize-btn');
+            const customizeForm = document.getElementById('customize-form');
+            const resetDefaultsBtn = document.getElementById('reset-defaults-btn');
+            const inputRecipient = document.getElementById('input-recipient');
+            const inputDate = document.getElementById('input-date');
+            const inputGreeting = document.getElementById('input-greeting');
+            const inputBody = document.getElementById('input-body');
+            const inputSignature = document.getElementById('input-signature');
+            const inputCard1Front = document.getElementById('input-card1-front');
+            const inputCard1Back = document.getElementById('input-card1-back');
+            const inputCard2Front = document.getElementById('input-card2-front');
+            const inputCard2Back = document.getElementById('input-card2-back');
+            const inputCard3Front = document.getElementById('input-card3-front');
+            const inputCard3Back = document.getElementById('input-card3-back');
+
+            const toastBanner = document.getElementById('toast-banner');
+            const toastMessage = document.getElementById('toast-message');
+
+            // --- Application State ---
+            let letterData = { ...DEFAULT_DATA };
+            let portalStepIndex = 0;
+            let avengersShownTotal = 0;
+            let revealTimer = null;
+            let toastTimer = null;
+            let audioCtx = null;
+
+            // --- Toast Helper ---
+            function showToast(msg) {
+                if (!toastBanner || !toastMessage) return;
+                toastMessage.textContent = msg;
+                toastBanner.classList.remove('opacity-0', 'translate-y-4');
+                toastBanner.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastBanner.classList.remove('opacity-100', 'translate-y-0');
+                    toastBanner.classList.add('opacity-0', 'translate-y-4');
+                }, 2600);
+            }
+
+            // --- Web Audio Sound Effects ---
+            function playSound(kind) {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    if (!audioCtx) audioCtx = new AudioContextClass();
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume().catch(() => {});
+                    }
+
+                    const now = audioCtx.currentTime;
+                    if (kind === 'thwip') {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(920, now);
+                        osc.frequency.exponentialRampToValueAtTime(190, now + 0.14);
+                        gain.gain.setValueAtTime(0.11, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 0.16);
+                    } else if (kind === 'portal') {
+                        [330, 440, 554.37].forEach((freq, idx) => {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            osc.type = 'sine';
+                            osc.frequency.setValueAtTime(freq, now + idx * 0.05);
+                            gain.gain.setValueAtTime(0.06, now + idx * 0.05);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.05 + 0.45);
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start(now + idx * 0.05);
+                            osc.stop(now + idx * 0.05 + 0.48);
+                        });
+                    } else if (kind === 'snap') {
+                        const snapOsc = audioCtx.createOscillator();
+                        const snapGain = audioCtx.createGain();
+                        snapOsc.type = 'sawtooth';
+                        snapOsc.frequency.setValueAtTime(1500, now);
+                        snapOsc.frequency.exponentialRampToValueAtTime(135, now + 0.16);
+                        snapGain.gain.setValueAtTime(0.16, now);
+                        snapGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+                        snapOsc.connect(snapGain);
+                        snapGain.connect(audioCtx.destination);
+                        snapOsc.start(now);
+                        snapOsc.stop(now + 0.19);
+
+                        [261.63, 329.63, 392.0, 523.25, 659.25].forEach((freq, i) => {
+                            const osc = audioCtx.createOscillator();
+                            const gain = audioCtx.createGain();
+                            osc.type = 'triangle';
+                            osc.frequency.setValueAtTime(freq, now + 0.09 + i * 0.045);
+                            gain.gain.setValueAtTime(0.07, now + 0.09 + i * 0.045);
+                            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09 + i * 0.045 + 0.7);
+                            osc.connect(gain);
+                            gain.connect(audioCtx.destination);
+                            osc.start(now + 0.09 + i * 0.045);
+                            osc.stop(now + 0.09 + i * 0.045 + 0.74);
+                        });
+                    }
+                } catch (_) {
+                    // Ignore audio errors on restricted devices
+                }
+            }
+
+            // --- Shooting Webs ("THWIP!") ---
+            function shootWebTo(targetX, targetY, playAudio = true) {
+                if (!webCanvasLayer) return;
+                const startX = window.innerWidth * 0.5;
+                const startY = 48;
+                const dx = targetX - startX;
+                const dy = targetY - startY;
+                const distance = Math.hypot(dx, dy);
+                const angleDeg = (Math.atan2(dy, dx) * 180) / Math.PI;
+
+                const beam = document.createElement('div');
+                beam.className = 'web-beam';
+                beam.style.left = `${startX}px`;
+                beam.style.top = `${startY}px`;
+                beam.style.width = `${distance}px`;
+                beam.style.transform = `rotate(${angleDeg}deg)`;
+                webCanvasLayer.appendChild(beam);
+
+                const pop = document.createElement('div');
+                pop.className = 'thwip-burst';
+                pop.textContent = 'THWIP!';
+                pop.style.left = `${targetX}px`;
+                pop.style.top = `${targetY}px`;
+                document.body.appendChild(pop);
+
+                if (playAudio) playSound('thwip');
+
+                setTimeout(() => beam.remove(), 580);
+                setTimeout(() => pop.remove(), 880);
+            }
+
+            // --- Letter Rendering & Persistence ---
+            function loadLetterData() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    if (saved) {
+                        letterData = { ...DEFAULT_DATA, ...JSON.parse(saved) };
+                    }
+                } catch (_) {
+                    letterData = { ...DEFAULT_DATA };
+                }
+            }
+
+            function saveLetterData() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(letterData));
+                } catch (_) {
+                    // Ignore storage quota issues
+                }
+            }
+
+            function applyLetterToDOM() {
+                const name = (letterData.recipient || 'Emirein').trim();
+                if (coverRecipientName) coverRecipientName.textContent = name;
+                if (letterHeadline) letterHeadline.textContent = `FOR ${name.toUpperCase()}, FROM YOUR SPIDER-MAN`;
+                if (letterDate) letterDate.textContent = letterData.date || DEFAULT_DATA.date;
+                if (letterGreeting) letterGreeting.textContent = letterData.greeting || `My Dearest ${name},`;
+                if (letterBody) letterBody.textContent = letterData.body || DEFAULT_DATA.body;
+                if (letterSignature) letterSignature.textContent = letterData.signature || DEFAULT_DATA.signature;
+                if (spideyShyBubble) {
+                    spideyShyBubble.textContent = `"H-hey ${name}... I know I act cool swinging over the city, but with you I'm a little shy—and 100% sure I'm yours."`;
+                }
+                if (thanosRecipientSpan) thanosRecipientSpan.textContent = name;
+
+                if (card1Front) card1Front.textContent = letterData.card1Front || DEFAULT_DATA.card1Front;
+                if (card1Back) card1Back.textContent = letterData.card1Back || DEFAULT_DATA.card1Back;
+                if (card2Front) card2Front.textContent = letterData.card2Front || DEFAULT_DATA.card2Front;
+                if (card2Back) card2Back.textContent = letterData.card2Back || DEFAULT_DATA.card2Back;
+                if (card3Front) card3Front.textContent = letterData.card3Front || DEFAULT_DATA.card3Front;
+                if (card3Back) card3Back.textContent = letterData.card3Back || DEFAULT_DATA.card3Back;
+            }
+
+            // --- Spider-Gwen Web-Open Sequence ---
+            function triggerSpiderGwenOpen(isReplay = false) {
+                clearTimeout(revealTimer);
+
+                if (sealedCoverView) sealedCoverView.classList.add('hidden');
+                if (openedLetterSection) openedLetterSection.classList.add('hidden');
+
+                if (gwenOpeningStage) {
+                    gwenOpeningStage.classList.remove('hidden');
+                    const swingEl = gwenOpeningStage.querySelector('.animate-gwen-swing');
+                    if (swingEl) {
+                        swingEl.classList.remove('animate-gwen-swing');
+                        void swingEl.offsetWidth;
+                        swingEl.classList.add('animate-gwen-swing');
+                    }
+                }
+
+                // Fire twin webs across the screen
+                const cx = window.innerWidth * 0.5;
+                const cy = Math.min(window.innerHeight * 0.42, 340);
+                shootWebTo(cx - 110, cy, true);
+                setTimeout(() => shootWebTo(cx + 110, cy + 20, true), 160);
+
+                showToast(isReplay ? 'Spider-Gwen re-opened your letter!' : 'Spider-Gwen shot her web to open the letter!');
+
+                revealTimer = setTimeout(() => {
+                    if (gwenOpeningStage) gwenOpeningStage.classList.add('hidden');
+                    if (openedLetterSection) {
+                        openedLetterSection.classList.remove('hidden');
+                        openedLetterSection.classList.remove('animate-letter-open');
+                        void openedLetterSection.offsetWidth;
+                        openedLetterSection.classList.add('animate-letter-open');
+                    }
+                }, 850);
+            }
+
+            // --- Avengers Portal Chain Logic ---
+            function showHeroViewInsideModal() {
+                if (thanosFinaleView) {
+                    thanosFinaleView.classList.add('hidden');
+                    thanosFinaleView.classList.remove('flex');
+                }
+                if (portalHeroView) {
+                    portalHeroView.classList.remove('hidden');
+                    portalHeroView.classList.add('flex');
+                }
+                if (portalCardShell) {
+                    portalCardShell.style.borderColor = 'rgba(251, 191, 36, 0.9)';
+                    portalCardShell.style.boxShadow = '0 0 55px rgba(251, 191, 36, 0.3)';
+                }
+            }
+
+            function renderPortalStep(stepIdx) {
+                showHeroViewInsideModal();
+                const hero = AVENGERS_ROSTER[stepIdx % AVENGERS_ROSTER.length];
+                avengersShownTotal += 1;
+
+                if (portalStepBadge) {
+                    portalStepBadge.textContent = `PORTAL #${stepIdx + 1} • ${hero.name}`;
+                    portalStepBadge.className = `font-comic text-sm sm:text-base tracking-wider px-3 py-1 rounded-full border border-black ${hero.badgeColor}`;
+                }
+                if (portalCounterBadge) {
+                    portalCounterBadge.textContent = `Avengers Appeared: ${avengersShownTotal}`;
+                }
+                if (portalHeroTitle) portalHeroTitle.textContent = hero.name;
+                if (portalHeroSubtitle) portalHeroSubtitle.textContent = hero.role;
+                if (portalHeroQuote) portalHeroQuote.textContent = `"${hero.quote}"`;
+
+                if (portalHeroArtwork) {
+                    portalHeroArtwork.innerHTML = hero.svg;
+                    portalHeroArtwork.classList.remove('animate-hero-enter');
+                    void portalHeroArtwork.offsetWidth;
+                    portalHeroArtwork.classList.add('animate-hero-enter');
+                }
+
+                playSound('portal');
+            }
+
+            function openAvengersPortalModal() {
+                if (!portalModal) return;
+                portalStepIndex = 0;
+                avengersShownTotal = 0;
+                portalModal.classList.remove('hidden');
+                portalModal.style.display = 'flex';
+                renderPortalStep(0);
+            }
+
+            function dismissPortalModal() {
+                if (!portalModal) return;
+                portalModal.classList.add('hidden');
+                portalModal.style.display = 'none';
+            }
+
+            function handleClosePortalButton() {
+                portalStepIndex += 1;
+                renderPortalStep(portalStepIndex);
+                const nextHero = AVENGERS_ROSTER[portalStepIndex % AVENGERS_ROSTER.length];
+                showToast(`${nextHero.name} appeared through the portal!`);
+            }
+
+            // --- Thanos Snap Finale Logic ---
+            function triggerThanosSnapEffect() {
+                playSound('snap');
+                if (thanosArtworkEl) {
+                    thanosArtworkEl.classList.remove('animate-gauntlet-snap');
+                    void thanosArtworkEl.offsetWidth;
+                    thanosArtworkEl.classList.add('animate-gauntlet-snap');
+                }
+                if (thanosShockwaveEl) {
+                    thanosShockwaveEl.classList.remove('animate-snap-wave');
+                    void thanosShockwaveEl.offsetWidth;
+                    thanosShockwaveEl.classList.add('animate-snap-wave');
+                }
+            }
+
+            function openThanosSnapFinale() {
+                if (!portalModal) return;
+                portalModal.classList.remove('hidden');
+                portalModal.style.display = 'flex';
+
+                if (portalHeroView) {
+                    portalHeroView.classList.add('hidden');
+                    portalHeroView.classList.remove('flex');
+                }
+                if (thanosFinaleView) {
+                    thanosFinaleView.classList.remove('hidden');
+                    thanosFinaleView.classList.add('flex');
+                }
+                if (portalCardShell) {
+                    portalCardShell.style.borderColor = '#c084fc';
+                    portalCardShell.style.boxShadow = '0 0 65px rgba(168, 85, 247, 0.55), 0 0 28px rgba(251, 191, 36, 0.35)';
+                }
+
+                const currentName = (letterData.recipient || 'Emirein').trim();
+                if (thanosRecipientSpan) thanosRecipientSpan.textContent = currentName;
+
+                triggerThanosSnapEffect();
+                showToast(`Thanos snapped the Infinity Gauntlet for you & ${currentName}!`);
+            }
+
+            // --- Customize Modal Logic ---
+            function openCustomizeModal() {
+                if (!customizeModal) return;
+                if (inputRecipient) inputRecipient.value = letterData.recipient || '';
+                if (inputDate) inputDate.value = letterData.date || '';
+                if (inputGreeting) inputGreeting.value = letterData.greeting || '';
+                if (inputBody) inputBody.value = letterData.body || '';
+                if (inputSignature) inputSignature.value = letterData.signature || '';
+                if (inputCard1Front) inputCard1Front.value = letterData.card1Front || '';
+                if (inputCard1Back) inputCard1Back.value = letterData.card1Back || '';
+                if (inputCard2Front) inputCard2Front.value = letterData.card2Front || '';
+                if (inputCard2Back) inputCard2Back.value = letterData.card2Back || '';
+                if (inputCard3Front) inputCard3Front.value = letterData.card3Front || '';
+                if (inputCard3Back) inputCard3Back.value = letterData.card3Back || '';
+
+                customizeModal.classList.remove('hidden');
+                customizeModal.style.display = 'flex';
+            }
+
+            function closeCustomizeModal() {
+                if (!customizeModal) return;
+                customizeModal.classList.add('hidden');
+                customizeModal.style.display = 'none';
+            }
+
+            // --- Attach All Event Listeners Safely ---
+            document.addEventListener('DOMContentLoaded', () => {
+                loadLetterData();
+                applyLetterToDOM();
+
+                // Background click shoots webs (excluding buttons/inputs/modals)
+                document.addEventListener('click', (e) => {
+                    const isInteractive = e.target.closest('button, a, input, textarea, .flip-card, #avengers-portal-modal > div, #customize-modal > div');
+                    if (!isInteractive) {
+                        shootWebTo(e.clientX, e.clientY, true);
+                    }
+                });
+
+                // Cover & Open Letter Triggers
+                if (coverTriggerCard) {
+                    coverTriggerCard.addEventListener('click', () => triggerSpiderGwenOpen(false));
+                    coverTriggerCard.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            triggerSpiderGwenOpen(false);
+                        }
+                    });
+                }
+                if (openLetterTriggerBtn) {
+                    openLetterTriggerBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        triggerSpiderGwenOpen(false);
+                    });
+                }
+                if (replayWebOpenBtn) {
+                    replayWebOpenBtn.addEventListener('click', () => triggerSpiderGwenOpen(true));
+                }
+
+                // Shoot Webs of Love Button inside Letter
+                if (shootLoveWebsBtn) {
+                    shootLoveWebsBtn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const rect = shootLoveWebsBtn.getBoundingClientRect();
+                        const baseX = rect.left + rect.width / 2;
+                        const baseY = rect.top;
+                        shootWebTo(baseX - 90, baseY - 120, true);
+                        setTimeout(() => shootWebTo(baseX + 90, baseY - 140, true), 120);
+                        setTimeout(() => shootWebTo(baseX, baseY - 180, true), 240);
+                        showToast('THWIP! Webs of love shot across the dimension!');
+                    });
+                }
+
+                // Flip Cards
+                document.querySelectorAll('.flip-card').forEach((card) => {
+                    const toggleFlip = (e) => {
+                        e.stopPropagation();
+                        card.classList.toggle('is-flipped');
+                        playSound('thwip');
+                    };
+                    card.addEventListener('click', toggleFlip);
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleFlip(e);
+                        }
+                    });
+                });
+
+                // Portal & Thanos Modal Buttons
+                if (headerPortalBtn) headerPortalBtn.addEventListener('click', openAvengersPortalModal);
+                if (letterPortalBtn) letterPortalBtn.addEventListener('click', openAvengersPortalModal);
+                if (modalDismissXBtn) modalDismissXBtn.addEventListener('click', dismissPortalModal);
+                if (portalCloseBtn) portalCloseBtn.addEventListener('click', handleClosePortalButton);
+                if (portalComeWithHimBtn) portalComeWithHimBtn.addEventListener('click', openThanosSnapFinale);
+
+                if (thanosReplaySnapBtn) {
+                    thanosReplaySnapBtn.addEventListener('click', triggerThanosSnapEffect);
+                }
+                if (thanosBackLetterBtn) {
+                    thanosBackLetterBtn.addEventListener('click', () => {
+                        dismissPortalModal();
+                        showToast('Back to your Spider-Man & love letter!');
+                    });
+                }
+                if (thanosRestartPortalsBtn) {
+                    thanosRestartPortalsBtn.addEventListener('click', openAvengersPortalModal);
+                }
+
+                // Backdrop click close for Portal Modal
+                if (portalModal) {
+                    portalModal.addEventListener('click', (e) => {
+                        if (e.target === portalModal) dismissPortalModal();
+                    });
+                }
+
+                // Customize Modal Buttons & Form
+                if (openCustomizeBtn) openCustomizeBtn.addEventListener('click', openCustomizeModal);
+                if (closeCustomizeBtn) closeCustomizeBtn.addEventListener('click', closeCustomizeModal);
+                if (customizeModal) {
+                    customizeModal.addEventListener('click', (e) => {
+                        if (e.target === customizeModal) closeCustomizeModal();
+                    });
+                }
+
+                if (resetDefaultsBtn) {
+                    resetDefaultsBtn.addEventListener('click', () => {
+                        letterData = { ...DEFAULT_DATA };
+                        saveLetterData();
+                        applyLetterToDOM();
+                        openCustomizeModal();
+                        showToast('Reset to default Emirein Spider-Verse letter!');
+                    });
+                }
+
+                if (customizeForm) {
+                    customizeForm.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const cleanName = (inputRecipient && inputRecipient.value.trim()) || 'Emirein';
+                        letterData = {
+                            recipient: cleanName,
+                            date: (inputDate && inputDate.value.trim()) || DEFAULT_DATA.date,
+                            greeting: (inputGreeting && inputGreeting.value.trim()) || `My Dearest ${cleanName},`,
+                            body: (inputBody && inputBody.value) || DEFAULT_DATA.body,
+                            signature: (inputSignature && inputSignature.value.trim()) || DEFAULT_DATA.signature,
+                            card1Front: (inputCard1Front && inputCard1Front.value.trim()) || DEFAULT_DATA.card1Front,
+                            card1Back: (inputCard1Back && inputCard1Back.value.trim()) || DEFAULT_DATA.card1Back,
+                            card2Front: (inputCard2Front && inputCard2Front.value.trim()) || DEFAULT_DATA.card2Front,
+                            card2Back: (inputCard2Back && inputCard2Back.value.trim()) || DEFAULT_DATA.card2Back,
+                            card3Front: (inputCard3Front && inputCard3Front.value.trim()) || DEFAULT_DATA.card3Front,
+                            card3Back: (inputCard3Back && inputCard3Back.value.trim()) || DEFAULT_DATA.card3Back
+                        };
+                        saveLetterData();
+                        applyLetterToDOM();
+                        closeCustomizeModal();
+                        showToast(`Saved love letter for ${cleanName}!`);
+                    });
+                }
+
+                // Escape key closes open modals
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        if (portalModal && !portalModal.classList.contains('hidden')) {
+                            dismissPortalModal();
+                        }
+                        if (customizeModal && !customizeModal.classList.contains('hidden')) {
+                            closeCustomizeModal();
+                        }
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
